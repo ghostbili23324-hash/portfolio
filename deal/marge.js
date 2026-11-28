@@ -1,1 +1,1 @@
-(function(){var s=document.createElement("style");s.textContent="body{padding-bottom:110px!important}";document.head.appendChild(s)})();
+(function(){var s=document.createElement("style");s.textContent="body{padding-bottom:110px!important}.card img,.ph img,.my img,.sl img,.sp img,.big img,.bs.sx img,.sx img{object-fit:cover!important;object-position:center!important}.card .ph,.ph{aspect-ratio:4/5!important}.my img{width:56px;height:56px;border-radius:12px;flex:none}";document.head.appendChild(s)})();
