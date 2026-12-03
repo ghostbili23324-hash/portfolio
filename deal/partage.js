@@ -6,7 +6,7 @@ function base(){return location.origin+location.pathname}
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".card");
 if(c&&window.DT&&!document.getElementById("sheet").contains(c)){var a=DT.view()[+c.getAttribute("data-i")];if(a)cur=a}},true);
 function share(){if(!cur)return;
-var u=base()+"?a="+encodeURIComponent(cur.id),t=cur.titre+" · "+cur.prix+" FCFA — miabeshop";
+var u=base()+"?a="+encodeURIComponent(cur.id),t=cur.titre+" · "+cur.prix+" FCFA -mìabéshop";
 if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}
 window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank")}
 function add(){var p=document.getElementById("panel"),f=p&&p.querySelector(".safe");
