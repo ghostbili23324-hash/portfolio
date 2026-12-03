@@ -1,5 +1,5 @@
 (function(){
-var O="DealTo",N="miabeshop",E=encodeURIComponent(N);
+var O="DealTo",N="mìabéshop",E=encodeURIComponent(N);
 function fx(s){return s&&(s.indexOf(O)>-1||s.indexOf("DEALTO")>-1)?s.split(O).join(N).split("DEALTO").join(N.toUpperCase()):s}
 function txt(){
 var w=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT,null),n,t;
