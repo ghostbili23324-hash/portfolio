@@ -6,7 +6,7 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
 function imgs(a){return a.photos&&a.photos.length?a.photos:(a.photo?[a.photo]:[])}
-function ago(d){if(!d)return"";var n=Math.floor((Date.now()-new Date(d).getTime())/864e5);return n<1?"aujourd'hui":n===1?"hier":n<30?"il y a "+n+" jours":"il y a plus d'un mois"}
+function ago(d){if(!d)return"";var m=Math.floor((Date.now()-new Date(d).getTime())/6e4);if(m<2)return"à l'instant";if(m<60)return"il y a "+m+" min";var h=Math.floor(m/60);if(h<24)return"il y a "+h+" h";var n=Math.floor(h/24);return n===1?"hier":n<30?"il y a "+n+" jours":"il y a plus d'un mois"}
 var SH='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 function zoom(list,i){
 var o=document.createElement("div");o.className="fs";
