@@ -52,7 +52,7 @@ next==="sell"?sellView():meView()
 }).catch(function(e){msg(fr(e.message));b.disabled=false})}}
 function sellView(){
 files=[];var md=(S.user.user_metadata||{});
-show('<div class="form"><button class="x" data-close>✕</button><h2>Vendre un article</h2><p class="hint">Ajoute 1 à 3 photos. On vérifie ton annonce avant de la publier.</p>'+
+show('<div class="form"><button class="x" data-close>✕</button><h2>Vendre un article</h2><p class="hint">Ajoute 1 à 5 photos.. On vérifie ton annonce avant de la publier.</p>'+
 '<label class="ph2">📷 Ajouter des photos<input id="f_ph" type="file" accept="image/*" multiple></label><div class="th" id="f_th"></div>'+
 '<label>Titre<input id="f_t" maxlength="80" placeholder="Ex : sac à dos noir"></label>'+
 '<label>Description<textarea id="f_d" rows="3" maxlength="600" placeholder="Taille, couleur, défauts…"></textarea></label>'+
@@ -63,7 +63,7 @@ show('<div class="form"><button class="x" data-close>✕</button><h2>Vendre un a
 '<label>Quartier<input id="f_q" placeholder="Ex : Adidogomé"></label>'+
 '<label>Ton numéro WhatsApp<input id="f_w" inputmode="tel" value="'+esc(md.tel||"")+'" placeholder="+228 …"></label>'+
 '<div class="msg" id="f_msg"></div><button class="btn" id="f_go">Publier mon annonce</button></div>');
-$("f_ph").onchange=function(){files=Array.prototype.slice.call(this.files,0,3);
+$("f_ph").onchange=function(){files=Array.prototype.slice.call(this.files,0,5);
 $("f_th").innerHTML=files.map(function(f){return '<img alt="" src="'+URL.createObjectURL(f)+'">'}).join("")};
 $("f_go").onclick=publish}
 function shrink(f){return new Promise(function(ok,ko){var im=new Image(),u=URL.createObjectURL(f);
