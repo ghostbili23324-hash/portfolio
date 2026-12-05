@@ -8,7 +8,7 @@ document.title=fx(document.title);
 var a=document.querySelectorAll('[href*="DealTo"],[placeholder*="DealTo"],[aria-label*="DealTo"],[title*="DealTo"],[alt*="DealTo"],meta[content*="DealTo"]'),i,j,k,at=["href","placeholder","aria-label","title","alt","content"];
 for(i=0;i<a.length;i++)for(j=0;j<at.length;j++){k=a[i].getAttribute(at[j]);if(k&&k.indexOf(O)>-1)a[i].setAttribute(at[j],at[j]==="href"?k.split(O).join(E):fx(k))}
 var l=document.querySelectorAll("body *"),x,c;
-for(i=0;i<l.length;i++){x=l[i];if(x.children.length===1&&x.textContent===O){c=x.firstElementChild;var g=c.tagName.toLowerCase();x.innerHTML="miabe<"+g+">shop</"+g+">"}}}
+for(i=0;i<l.length;i++){x=l[i];if(x.children.length===1&&x.textContent===O){c=x.firstElementChild;var g=c.tagName.toLowerCase();x.innerHTML="mìabé<"+g+">shop</"+g+">"}}}
 var wo=window.open;
 window.open=function(u){if(typeof u==="string")arguments[0]=u.split(O).join(E);return wo.apply(this,arguments)};
 if(navigator.share){var ns=navigator.share.bind(navigator);navigator.share=function(d){d=d||{};return ns({title:fx(d.title),text:fx(d.text),url:d.url})}}
