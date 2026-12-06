@@ -1,6 +1,6 @@
 (function(){
 var D=window.DT,$=function(i){return document.getElementById(i)};
-var EX=[["Beauté","💄"],["Auto & moto","🚗"],["Bébé & enfants","🧸"],["Jeux vidéo","🎮"],["Musique","🎸"],["Bricolage","🔧"],["Animaux","🐾"],["Alimentation","🍎"]];
+var EX=[["Zzz","z"]];
 var hid=EX.map(function(e){return'.cat[data-c="'+e[0]+'"]'}).join(",");
 var s=document.createElement("style");
 s.textContent=hid+"{display:none!important}.cats{display:flex!important;gap:8px;overflow-x:auto!important;padding:18px 0 6px!important;scrollbar-width:none;overscroll-behavior-x:contain}.cats::-webkit-scrollbar{display:none}"+
