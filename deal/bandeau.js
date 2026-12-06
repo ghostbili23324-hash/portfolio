@@ -1,5 +1,5 @@
 (function(){
- var M={"Livres & cours":"livres","Sport":"sport","Anime & goodies":"anime","Mode":"mode","Chaussures":"mode","Téléphones":"tel","Électronique":"tel","Maison":"maison","Jeux vidéo":"jeux"};
+ var M={"Mode":"mode","Maison":"maison","High-tech":"tel","Loisirs":"sport"};
 var s=document.createElement("style");
 s.textContent=".bnr{position:relative;height:150px;margin:0 0 14px;border-radius:22px;overflow:hidden;background:#eceaf6 center/cover no-repeat;box-shadow:0 8px 20px #2622621f}.bnr:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#000a)}.bnr b{position:absolute;left:16px;bottom:12px;z-index:1;color:#fff;font:700 18px Poppins,sans-serif;text-shadow:0 2px 8px #0008}";
 document.head.appendChild(s);
