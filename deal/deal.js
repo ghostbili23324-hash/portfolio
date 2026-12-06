@@ -4,6 +4,8 @@
   var ADMIN="22870745806";
   var CATS=[["Mode","👕"],["Chaussures","👟"],["Téléphones","📱"],["Électronique","💻"],["Maison","🛋️"],["Anime & goodies","🎌"],["Livres & cours","📚"],["Sport","⚽"],["Beauté","💄"],["Auto & moto","🚗"],["Bébé & enfants","🧸"],["Jeux vidéo","🎮"],["Musique","🎸"],["Bricolage","🔧"],["Animaux","🐾"],["Alimentation","🍎"],["Autre","🛍️"]];
   var VILLES=["Lomé","Kara","Sokodé","Atakpamé","Kpalimé","Dapaong","Autre ville"];
+    var GR=[["Mode","👕",["Mode","Chaussures","Beauté"]],["Maison","🛋️",["Maison","Bricolage"]],["High-tech","💻",["Téléphones","Électronique","Jeux vidéo"]],["Loisirs","⚽",["Sport","Musique","Livres & cours","Anime & goodies"]],["Bébé & enfants","🧸",["Bébé & enfants"]],["Auto & moto","🚗",["Auto & moto"]],["Alimentation","🍎",["Alimentation"]],["Animaux","🐾",["Animaux"]],["Divers","🛍️",["Autre"]]];
+  function inCat(a){if(cat==="Tout")return true;for(var i=0;i<GR.length;i++)if(GR[i][0]===cat)return GR[i][2].indexOf(a.cat)>-1;return a.cat===cat}
   var cat="Tout",data=[],view=[],onlyFav=false,favs=[];
   try{favs=JSON.parse(localStorage.getItem("dt_fav")||"[]")}catch(e){}
   var $=function(i){return document.getElementById(i)};
