@@ -4,7 +4,9 @@
   var ADMIN="22870745806";
   var CATS=[["Mode","👕"],["Chaussures","👟"],["Téléphones","📱"],["Électronique","💻"],["Maison","🛋️"],["Anime & goodies","🎌"],["Livres & cours","📚"],["Sport","⚽"],["Beauté","💄"],["Auto & moto","🚗"],["Bébé & enfants","🧸"],["Jeux vidéo","🎮"],["Musique","🎸"],["Bricolage","🔧"],["Animaux","🐾"],["Alimentation","🍎"],["Autre","🛍️"]];
   var VILLES=["Lomé","Kara","Sokodé","Atakpamé","Kpalimé","Dapaong","Autre ville"];
-    var GR=[["Mode","👕",["Mode","Chaussures","Beauté"]],["Maison","🛋️",["Maison","Bricolage"]],["High-tech","💻",["Téléphones","Électronique","Jeux vidéo"]],["Loisirs","⚽",["Sport","Musique","Livres & cours","Anime & goodies"]],["Bébé & enfants","🧸",["Bébé & enfants"]],["Auto & moto","🚗",["Auto & moto"]],["Alimentation","🍎",["Alimentation"]],["Animaux","🐾",["Animaux"]],["Divers","🛍️",["Autre"]]];
+     var GR=[["Mode","👕",["Mode","Chaussures","Beauté"]],["Maison","🛋️",["Maison","Bricolage"]],["High-tech","💻",["Téléphones","Électronique","Jeux vidéo"]],["Loisirs","⚽",["Sport","Musique","Livres & cours","Anime & goodies"]],["Bébé & enfants","🧸",["Bébé & enfants"]],["Auto & moto","🚗",["Auto & moto"]],["Alimentation","🍎",["Alimentation"]],["Animaux","🐾",["Animaux"]],["Divers","🛍️",["Autre"]]];
+  function inCat(a){if(cat==="Tout")return true;for(var i=0;i<GR.length;i++)if(GR[i][0]===cat)return GR[i][2].indexOf(a.cat)>-1;return a.cat===cat}
+  var cat="Tout",data=[],view=[],onlyFav=false,favs=[];
   function inCat(a){if(cat==="Tout")return true;for(var i=0;i<GR.length;i++)if(GR[i][0]===cat)return GR[i][2].indexOf(a.cat)>-1;return a.cat===cat}
   var cat="Tout",data=[],view=[],onlyFav=false,favs=[];
   try{favs=JSON.parse(localStorage.getItem("dt_fav")||"[]")}catch(e){}
@@ -22,7 +24,7 @@
   }
   function isNew(a){return a.created_at&&(Date.now()-new Date(a.created_at).getTime())<6048e5}
   function chips(){
-    var all=[["Tout","✨"]].concat(CATS);
+        var all=[["Tout","✨"]].concat(GR);
     $("chips").innerHTML=all.map(function(c){return '<button class="cat'+(c[0]===cat?' on':'')+'" data-c="'+esc(c[0])+'"><span>'+c[1]+'</span>'+esc(c[0])+'</button>'}).join("");    Array.prototype.forEach.call($("chips").children,function(b){b.onclick=function(){cat=b.getAttribute("data-c");onlyFav=false;tabs();chips();render()}});
   }
   function pic(a){
@@ -32,7 +34,7 @@
   function render(){
     var q=nz($("q").value.trim()),v=$("ville").value,t=$("tri").value;
     view=data.filter(function(a){
-     return (!onlyFav||isFav(a))&&(cat==="Tout"||a.cat===cat)&&(!v||a.ville===v)&&(!q||nz(a.titre+" "+a.cat+" "+(a.description||"")).indexOf(q)>-1||(window.MBQ&&window.MBQ(a,q)));
+           return (!onlyFav||isFav(a))&&inCat(a)&&(!v||a.ville===v)&&(!q||nz(a.titre+" "+a.cat+" "+(a.description||"")).indexOf(q)>-1||(window.MBQ&&window.MBQ(a,q)));
     });
     if(t==="asc")view.sort(function(a,b){return a.prix-b.prix});
     if(t==="desc")view.sort(function(a,b){return b.prix-a.prix});
