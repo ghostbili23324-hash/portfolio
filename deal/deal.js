@@ -30,7 +30,7 @@
   function render(){
     var q=nz($("q").value.trim()),v=$("ville").value,t=$("tri").value;
     view=data.filter(function(a){
-      return (!onlyFav||isFav(a))&&(cat==="Tout"||a.cat===cat)&&(!v||a.ville===v)&&(!q||nz(a.titre+" "+a.cat+" "+(a.description||"")).indexOf(q)>-1);
+     return (!onlyFav||isFav(a))&&(cat==="Tout"||a.cat===cat)&&(!v||a.ville===v)&&(!q||nz(a.titre+" "+a.cat+" "+(a.description||"")).indexOf(q)>-1||(window.MBQ&&window.MBQ(a,q)));
     });
     if(t==="asc")view.sort(function(a,b){return a.prix-b.prix});
     if(t==="desc")view.sort(function(a,b){return b.prix-a.prix});
