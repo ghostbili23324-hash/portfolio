@@ -18,7 +18,7 @@ var G=[
 [["Animaux"],"chien chat poule lapin cage aquarium animal animaux"],
 [["Alimentation"],"riz huile farine fruit fruits legume legumes epices jus boisson gari nourriture"]
 ].map(function(g){return {c:g[0].map(nz),k:nz(g[1]).split(/\s+/).filter(Boolean)}});
-function hit(t){return function(kw){return kw===t||(t.length>=4&&(kw.indexOf(t)===0||t.indexOf(kw)===0))}}
+function hit(t){return function(kw){return kw===t||(t.length>=4&&kw.length>=4&&(kw.indexOf(t)===0||t.indexOf(kw)===0))}}
 window.MBQ=function(a,q){
 var cat=nz(a.cat||""),ti=" "+nz((a.titre||"")+" "+(a.description||"")).replace(/[^a-z0-9]+/g," ")+" ",T=q.split(/\s+/).filter(function(t){return t.length>=3});
 for(var i=0;i<G.length;i++){
