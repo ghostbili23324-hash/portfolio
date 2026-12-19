@@ -56,3 +56,8 @@ if(isA===null)api("POST","rpc/is_admin",{}).then(function(v){isA=v===true;if(isA
 if(m&&isA&&!m.parentNode.querySelector(".lva")){var a=document.createElement("button");a.className="mg lbt lva";a.innerHTML=IC+"<span>Livreurs à valider</span>";a.onclick=adm;m.insertAdjacentElement("beforebegin",a);
 api("GET","livreurs?select=id&valide=eq.false").then(function(r){if(r.length){var i=document.createElement("i");i.textContent=r.length;a.appendChild(i)}}).catch(function(){})}
 var p=document.getElementById("panel"),inf=p&&p.querySelector(".info");
+if(inf&&!inf.querySelector(".lvf")){var f=document.createElement("button");f.className="mg lbt lvf";f.innerHTML=IC+"<span>Trouver un livreur</span>";
+var h=inf.querySelector("h3"),t=h?h.textContent:"",v="";V.forEach(function(x){if(!v&&inf.textContent.indexOf(x)>-1)v=x});
+f.onclick=function(){dir(v,t)};inf.appendChild(f)}}
+var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});
+})();
