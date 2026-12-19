@@ -21,3 +21,12 @@ var o=ov("Devenir livreur",'<div class="lt">Chargement…</div>');var B=o.queryS
 api("GET","livreurs?user_id=eq."+me+"&select=*").then(function(r){
 var x=r[0]||{},s=x.id?(x.valide?"✅ Profil validé : les acheteurs te voient.":"⏳ En attente de validation par mìabéshop."):"";
 B.innerHTML=(s?'<div class="ln">'+s+'</div>':'<div class="ln">Livre des articles aux acheteurs de ta ville. Ton profil est vérifié avant d\'apparaître. Ton numéro n\'est visible que par les membres connectés.</div>')+
+'<label>Nom ou pseudo<input id="lv_n" maxlength="60" value="'+esc(x.nom)+'"></label><label>Ville<select id="lv_v">'+opts(V)+'</select></label><label>Quartiers couverts<input id="lv_z" maxlength="120" placeholder="Adidogomé, Agoè, Tokoin…" value="'+esc(x.zones)+'"></label><label>Véhicule<select id="lv_h">'+opts(H)+'</select></label><label>Numéro WhatsApp<input id="lv_t" inputmode="tel" maxlength="16" placeholder="90 00 00 00" value="'+esc(x.tel)+'"></label><label>Tarif indicatif<input id="lv_f" maxlength="60" placeholder="ex : 500 à 1000 FCFA selon la distance" value="'+esc(x.tarif)+'"></label><button class="lg" id="lv_s">'+(x.id?"Enregistrer":"Envoyer mon profil")+'</button>'+(x.id?'<div class="lr"><button class="r" id="lv_d">Arrêter d\'être livreur</button></div>':"");
+if(x.ville)$("lv_v").value=x.ville;if(x.vehicule)$("lv_h").value=x.vehicule;
+$("lv_s").onclick=function(){var d={nom:$("lv_n").value.trim(),ville:$("lv_v").value,zones:$("lv_z").value.trim(),vehicule:$("lv_h").value,tel:ph($("lv_t").value),tarif:$("lv_f").value.trim(),valide:false};
+if(d.nom.length<2||d.tel.length<8){alert("Indique ton nom et un numéro valide.");return}
+$("lv_s").disabled=true;api(x.id?"PATCH":"POST",x.id?"livreurs?id=eq."+x.id:"livreurs",d,{Prefer:"return=minimal"}).then(function(){alert("Envoyé ! Tu seras visible après validation.");o.remove()}).catch(function(){$("lv_s").disabled=false;alert("Échec. Vérifie ta connexion.")})};
+if(x.id)$("lv_d").onclick=function(){if(confirm("Supprimer ton profil livreur ?"))api("DELETE","livreurs?id=eq."+x.id,null,{Prefer:"return=minimal"}).then(function(){o.remove()}).catch(function(){alert("Échec.")})}
+}).catch(function(){B.innerHTML='<div class="lt">Impossible de charger.</div>'});
+function $(i){return o.querySelector("#"+i)}}
+function dir(ville,titre){
