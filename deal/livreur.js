@@ -30,3 +30,15 @@ if(x.id)$("lv_d").onclick=function(){if(confirm("Supprimer ton profil livreur ?"
 }).catch(function(){B.innerHTML='<div class="lt">Impossible de charger.</div>'});
 function $(i){return o.querySelector("#"+i)}}
 function dir(ville,titre){
+var o=ov("Trouver un livreur",'<div class="ln">Convenez du prix avant la livraison. Paie à la réception, après avoir vérifié l\'article. mìabéshop ne prend pas part à la livraison.</div><label>Ville<select id="lv_q">'+opts(V,"Toutes les villes")+'</select></label><div id="lv_l" class="lt">Chargement…</div>');
+var q=o.querySelector("#lv_q"),L=o.querySelector("#lv_l");if(ville)q.value=ville;
+function go(){
+if(!ses()){L.innerHTML="Connecte-toi pour voir les livreurs.";return}
+L.className="lt";L.innerHTML="Chargement…";
+api("GET","livreurs?valide=eq.true&order=created_at.desc&select=nom,ville,zones,vehicule,tel,tarif"+(q.value?"&ville=eq."+encodeURIComponent(q.value):"")).then(function(r){
+L.className="";L.innerHTML=r.length?r.map(function(l){var m=encodeURIComponent("Bonjour, je suis sur mìabéshop"+(titre?". Peux-tu livrer « "+titre+" » ?":". J'ai besoin d'une livraison."));
+return'<div class="lc" style="margin-top:10px"><b>'+esc(l.nom)+'</b><small>'+esc(l.vehicule)+' · '+esc(l.ville)+'</small>'+(l.zones?'<small>Zones : '+esc(l.zones)+'</small>':"")+(l.tarif?'<small>Tarif : '+esc(l.tarif)+'</small>':"")+'<div class="lr"><a class="g" target="_blank" rel="noopener" href="https://wa.me/'+esc(l.tel)+'?text='+m+'">WhatsApp</a><a href="tel:+'+esc(l.tel)+'">Appeler</a></div></div>'}).join(""):"Aucun livreur dans cette ville pour le moment."}).catch(function(){L.className="lt";L.innerHTML="Impossible de charger."})}
+q.onchange=go;go()}
+function adm(){
+var o=ov("Livreurs à valider",'<div class="lt">Chargement…</div>'),B=o.querySelector(".lb");
+api("GET","livreurs?valide=eq.false&order=created_at.desc&select=*").then(function(r){
