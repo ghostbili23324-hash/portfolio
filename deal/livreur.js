@@ -42,3 +42,17 @@ q.onchange=go;go()}
 function adm(){
 var o=ov("Livreurs à valider",'<div class="lt">Chargement…</div>'),B=o.querySelector(".lb");
 api("GET","livreurs?valide=eq.false&order=created_at.desc&select=*").then(function(r){
+B.innerHTML=r.length?r.map(function(l){return'<div class="lc" data-id="'+esc(l.id)+'"><b>'+esc(l.nom)+'</b><small>'+esc(l.vehicule)+' · '+esc(l.ville)+' · +'+esc(l.tel)+'</small><small>'+esc(l.zones)+' · '+esc(l.tarif)+'</small><div class="lr"><button class="r" data-a="n">Refuser</button><button class="g" data-a="o">Valider</button></div></div>'}).join(""):'<div class="lt">Aucun livreur en attente 🎉</div>';
+B.onclick=function(e){var b=e.target.closest("button[data-a]");if(!b)return;var c=b.closest(".lc"),id=encodeURIComponent(c.dataset.id);b.disabled=true;
+(b.dataset.a==="o"?api("PATCH","livreurs?id=eq."+id,{valide:true},{Prefer:"return=minimal"}):api("DELETE","livreurs?id=eq."+id,null,{Prefer:"return=minimal"})).then(function(){c.remove()}).catch(function(){b.disabled=false;alert("Échec.")})}
+}).catch(function(){B.innerHTML='<div class="lt">Impossible de charger.</div>'})}
+var isA=null;
+function scan(){
+var m=document.getElementById("m_out");
+if(m&&!m.parentNode.querySelector(".lvb")&&ses()){
+var b=document.createElement("button");b.className="mg lbt lvb";b.innerHTML=IC+"<span>Devenir livreur</span>";b.onclick=form;m.insertAdjacentElement("beforebegin",b);
+if(isA===null)api("POST","rpc/is_admin",{}).then(function(v){isA=v===true;if(isA)scan()}).catch(function(){isA=false});
+}
+if(m&&isA&&!m.parentNode.querySelector(".lva")){var a=document.createElement("button");a.className="mg lbt lva";a.innerHTML=IC+"<span>Livreurs à valider</span>";a.onclick=adm;m.insertAdjacentElement("beforebegin",a);
+api("GET","livreurs?select=id&valide=eq.false").then(function(r){if(r.length){var i=document.createElement("i");i.textContent=r.length;a.appendChild(i)}}).catch(function(){})}
+var p=document.getElementById("panel"),inf=p&&p.querySelector(".info");
